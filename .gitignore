@@ -1,0 +1,53 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Streamlit Cache
+.streamlit/secrets.toml
+
+# Logs
+*.log
+
+# Temporary Files
+*.tmp
+*.temp
+
+# Build Files
+build/
+dist/
+*.egg-info/
+
+# Python Testing
+.pytest_cache/
+
+# Coverage Reports
+.coverage
+htmlcov/
+
+# Large Model Files (Optional)
+# Uncomment if you don't want to push models
+# *.pkl
+
+# Large Data Files (Optional)
+# Uncomment if you don't want to push datasets
+# *.csv
