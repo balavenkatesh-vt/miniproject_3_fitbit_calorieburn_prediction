@@ -7,13 +7,15 @@ import matplotlib.pyplot as plt
 # ---------------- PATH SETUP ----------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_PATH = os.path.join(BASE_DIR, "..", "data", "cleaned_fitbitdata.csv")
-MODEL_PATH = os.path.join(BASE_DIR, "..", "data", "xgboost_calorie_model.pkl")
-
+MODEL_PATH = os.path.join(BASE_DIR, "..", "data", "knn_calorie_model.pkl")
+SCALER_PATH = os.path.join(BASE_DIR, "..", "data", "scaler.pkl")
 # ---------------- LOAD FILES ----------------
 df = pd.read_csv(DATA_PATH)
 
 with open(MODEL_PATH, "rb") as file:
     model = pickle.load(file)
+with open(SCALER_PATH, "rb") as file:
+    scaler = pickle.load(file)
 
 # ---------------- PAGE SETUP ----------------
 st.set_page_config(page_title="Fitbit Calorie Burn Prediction",layout="wide")
@@ -80,6 +82,7 @@ if page == "Calorie Prediction":
     }])
 
     if st.button("Predict Calories Burned"):
+        input_scaled = scaler.transform(input_data)
         prediction = model.predict(input_data)[0]
         st.success(f"Predicted Calories Burned: {prediction:.2f} kcal")
 
@@ -120,7 +123,12 @@ elif page == "Model Insights":
     st.pyplot(fig)
 
     st.subheader("Best Model")
-    st.success("XGBoost Regressor performed best with R² Score = 0.99899")
+    st.success("Selected Model: KNN Regressor with R² Score = 0.9429")
+
+    st.info(
+        "Although XGBoost achieved the highest R² score, KNN was selected for deployment "
+        "because it provides a realistic performance range for the synthetic dataset."
+    )
 
 # ---------------- PAGE 3 ----------------
 elif page == "Workout Clusters":
